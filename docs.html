@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>使い方・ドキュメント — NEXUS</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+.page-hero{padding:130px 52px 80px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(to bottom,var(--v1),var(--v0));}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 30%,transparent 80%);}
+.ph-orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+.ph-orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(255,193,7,.08) 0%,transparent 70%);top:-100px;right:-100px;}
+.ph-inner{position:relative;z-index:1;max-width:1240px;margin:0 auto;}
+.ph-bread{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--t2);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.ph-bread a{color:var(--t2);text-decoration:none;transition:color .2s;}.ph-bread a:hover{color:var(--amber);}.ph-bread span{color:var(--t3);}
+.ph-h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(36px,5vw,58px);line-height:1.0;letter-spacing:-2px;margin-bottom:16px;}
+.ph-h1 em{font-style:normal;color:var(--amber);}
+.ph-sub{font-size:14px;color:var(--t1);font-weight:300;line-height:1.8;max-width:520px;}
+/* DOCS LAYOUT */
+.docs-layout{display:grid;grid-template-columns:260px 1fr;gap:0;max-width:1240px;margin:0 auto;}
+.docs-sidebar{border-right:1px solid var(--line);padding:40px 32px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;}
+.docs-content{padding:60px 52px;}
+/* sidebar */
+.sb-section{margin-bottom:28px;}
+.sb-section-hd{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--amber);text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+.sb-links{display:flex;flex-direction:column;gap:0;}
+.sb-link{padding:6px 10px;font-size:12px;color:var(--t2);text-decoration:none;border-radius:4px;transition:all .2s;display:flex;align-items:center;gap:8px;}
+.sb-link:hover{color:var(--t0);background:var(--v3);}
+.sb-link.active{color:var(--amber);background:var(--ag);}
+.sb-link .ico{font-size:12px;width:18px;text-align:center;}
+/* content */
+.doc-section{margin-bottom:72px;padding-bottom:72px;border-bottom:1px solid var(--line);}
+.doc-section:last-child{border-bottom:none;}
+.doc-h2{font-family:'Syne',sans-serif;font-weight:800;font-size:28px;letter-spacing:-0.5px;margin-bottom:12px;color:var(--t0);}
+.doc-h2 .tag{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--amber);text-transform:uppercase;display:block;margin-bottom:6px;}
+.doc-h3{font-family:'Syne',sans-serif;font-weight:700;font-size:18px;margin-top:32px;margin-bottom:10px;color:var(--t0);}
+.doc-body{font-size:14px;line-height:1.9;color:var(--t1);font-weight:300;}
+.doc-body p{margin-bottom:14px;}
+/* steps */
+.doc-steps{display:flex;flex-direction:column;gap:0;margin:20px 0;}
+.doc-step{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);}
+.doc-step:last-child{border-bottom:none;}
+.doc-step-n{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:rgba(255,193,7,.15);min-width:44px;line-height:1;}
+.doc-step-text{}
+.doc-step-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--t0);margin-bottom:5px;}
+.doc-step-body{font-size:13px;color:var(--t1);line-height:1.8;}
+/* callouts */
+.callout{padding:16px 20px;border-radius:8px;margin:20px 0;display:flex;gap:12px;align-items:flex-start;}
+.callout.tip{background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.2);}
+.callout.warn{background:rgba(255,193,7,.06);border:1px solid rgba(255,193,7,.2);}
+.callout.info{background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.2);}
+.callout-ico{font-size:16px;flex-shrink:0;margin-top:1px;}
+.callout-body{font-size:13px;line-height:1.8;color:var(--t1);}
+.callout.tip .callout-body{color:var(--green);}
+.callout.warn .callout-body{color:var(--amber);}
+.callout.info .callout-body{color:var(--cyan);}
+/* code block */
+.code-block{background:var(--v3);border:1px solid var(--line2);border-radius:6px;padding:16px 20px;margin:16px 0;overflow-x:auto;}
+.code-block code{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber);line-height:1.7;display:block;}
+.code-block code .comment{color:var(--t3);}
+.code-block code .key{color:var(--cyan);}
+/* variable table */
+.var-table{width:100%;border-collapse:collapse;margin:16px 0;}
+.var-table th{padding:10px 14px;background:var(--v3);font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1.5px;color:var(--amber);text-transform:uppercase;text-align:left;}
+.var-table td{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--t1);}
+.var-table td:first-child{font-family:'IBM Plex Mono',monospace;color:var(--cyan);}
+.var-table tr:hover td{background:rgba(255,255,255,.01);}
+/* FAQ */
+.faq-list2{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.faq-i{border-bottom:1px solid var(--line);}
+.faq-i:last-child{border-bottom:none;}
+.faq-iq{padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;color:var(--t0);transition:background .2s;}
+.faq-iq:hover{background:var(--v2);}
+.faq-iico{font-family:'IBM Plex Mono',monospace;color:var(--amber);transition:transform .3s;flex-shrink:0;margin-left:14px;}
+.faq-ia{display:none;padding:0 20px 16px;font-size:12px;line-height:1.9;color:var(--t1);}
+.faq-i.open .faq-iq{background:var(--v2);}
+.faq-i.open .faq-iico{transform:rotate(45deg);}
+.faq-i.open .faq-ia{display:block;}
+/* quick start */
+.qs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0;}
+.qs-card{background:var(--v3);border:1px solid var(--line);border-radius:8px;padding:20px;transition:all .3s;text-decoration:none;display:block;}
+.qs-card:hover{background:var(--v4);border-color:var(--line2);transform:translateY(-2px);}
+.qs-n{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:rgba(255,193,7,.2);margin-bottom:8px;}
+.qs-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--t0);margin-bottom:6px;}
+.qs-body{font-size:11px;color:var(--t2);line-height:1.7;}
+@media(max-width:900px){
+  .docs-layout{grid-template-columns:1fr;}
+  .docs-sidebar{position:static;height:auto;padding:20px;border-right:none;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;}
+  .sb-section{margin-bottom:0;}
+  .docs-content{padding:40px 20px;}
+  .qs-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nlogo"><div class="nlogo-dot"></div>NEXUS</a>
+  <ul class="nlinks">
+    <li><a href="index.html">トップ</a></li>
+    <li><a href="features.html">機能</a></li>
+    <li><a href="docs.html" class="active">使い方</a></li>
+    <li><a href="pricing.html">料金</a></li>
+    <li><a href="contact.html">お問い合わせ</a></li>
+  </ul>
+  <a href="https://wmspackingsystem.netlify.app/" target="_blank" class="ncta">今すぐ試す →</a>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-orb ph-orb1"></div>
+  <div class="ph-inner">
+    <div class="ph-bread"><a href="index.html">トップ</a><span>/</span>使い方・ドキュメント</div>
+    <h1 class="ph-h1 syne">NEXUSの<em>使い方</em></h1>
+    <p class="ph-sub">セットアップから各機能の詳細な使い方まで。はじめての方はクイックスタートガイドから始めてください。</p>
+  </div>
+</div>
+
+<div class="docs-layout">
+  <!-- SIDEBAR -->
+  <div class="docs-sidebar">
+    <div class="sb-section">
+      <div class="sb-section-hd">はじめに</div>
+      <div class="sb-links">
+        <a href="#quickstart" class="sb-link active"><span class="ico">🚀</span>クイックスタート</a>
+        <a href="#setup" class="sb-link"><span class="ico">⚙️</span>初期設定</a>
+        <a href="#ai-setup" class="sb-link"><span class="ico">✨</span>AI生成の設定</a>
+      </div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-hd">機能ガイド</div>
+      <div class="sb-links">
+        <a href="#guide-listing" class="sb-link"><span class="ico">🛒</span>出品ウィザード</a>
+        <a href="#guide-sales" class="sb-link"><span class="ico">📊</span>売上分析</a>
+        <a href="#guide-rival" class="sb-link"><span class="ico">🔍</span>ライバルリサーチ</a>
+        <a href="#guide-msg" class="sb-link"><span class="ico">💬</span>メッセージセンター</a>
+        <a href="#guide-staff" class="sb-link"><span class="ico">👥</span>スタッフ管理</a>
+      </div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-hd">テンプレート</div>
+      <div class="sb-links">
+        <a href="#templates" class="sb-link"><span class="ico">📝</span>ディスクリプション変数</a>
+        <a href="#specifics" class="sb-link"><span class="ico">📋</span>Item Specificsテンプレ</a>
+      </div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-hd">サポート</div>
+      <div class="sb-links">
+        <a href="#faq" class="sb-link"><span class="ico">❓</span>よくある質問</a>
+        <a href="contact.html" class="sb-link"><span class="ico">✉️</span>お問い合わせ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="docs-content">
+
+    <!-- QUICKSTART -->
+    <div class="doc-section" id="quickstart">
+      <h2 class="doc-h2"><span class="tag">Getting Started</span>クイックスタート</h2>
+      <div class="doc-body">NEXUSを使い始めるのに5分もかかりません。以下の3ステップで今日から使い始められます。</div>
+      <div class="qs-grid">
+        <a href="#setup" class="qs-card"><div class="qs-n">01</div><div class="qs-title syne">初期設定</div><p class="qs-body">会社情報・スタッフ登録・単価設定を行います</p></a>
+        <a href="#guide-listing" class="qs-card"><div class="qs-n">02</div><div class="qs-title syne">初めての出品</div><p class="qs-body">出品ウィザードで最初の商品を出品してみる</p></a>
+        <a href="#guide-staff" class="qs-card"><div class="qs-n">03</div><div class="qs-title syne">スタッフ登録</div><p class="qs-body">アルバイトスタッフを登録して作業管理を開始</p></a>
+      </div>
+      <div class="callout info"><div class="callout-ico">ℹ️</div><div class="callout-body">NEXUSはクラウドベースのシステムです。アカウント作成後すぐにすべてのデバイスからアクセスできます。インストール不要。</div></div>
+    </div>
+
+    <!-- SETUP -->
+    <div class="doc-section" id="setup">
+      <h2 class="doc-h2"><span class="tag">Configuration</span>初期設定</h2>
+      <div class="doc-body">初回ログイン後、まず「設定」から以下の情報を入力してください。</div>
+      <h3 class="doc-h3">会社情報の設定</h3>
+      <div class="doc-body"><p>「設定」→「会社情報」から会社名・担当者名・住所を入力します。この情報は給与明細書に表示されます。</p></div>
+      <h3 class="doc-h3">管理者パスワードの変更</h3>
+      <div class="doc-body"><p>「設定」→「管理者パスワード」から初期パスワードを変更してください。管理者機能（履歴・明細書・設定）へのアクセスにパスワードが必要です。スタッフには共有しないでください。</p></div>
+      <div class="callout warn"><div class="callout-ico">⚠️</div><div class="callout-body">管理者パスワードを忘れた場合はお問い合わせください。パスワードのリセットはサポートが対応します。</div></div>
+      <h3 class="doc-h3">自社口座の登録</h3>
+      <div class="doc-body"><p>「設定」→「自社口座」から振込元の銀行情報を登録します。スタッフへの給与振込データに使用されます。</p></div>
+      <h3 class="doc-h3">加工オプション単価の設定</h3>
+      <div class="doc-body"><p>「設定」→「加工オプション管理」からスタッフの作業種別と単価を設定します。例：梱包作業 ¥100/個、ラベル貼り ¥50/個 など。</p></div>
+    </div>
+
+    <!-- AI SETUP -->
+    <div class="doc-section" id="ai-setup">
+      <h2 class="doc-h2"><span class="tag">AI Setup</span>AI自動生成の設定</h2>
+      <div class="doc-body"><p>NEXUSのAI英語ディスクリプション生成にはAnthropicのClaude APIキーが必要です。APIキーの取得と設定方法を説明します。</p></div>
+      <div class="doc-steps">
+        <div class="doc-step"><div class="doc-step-n">01</div><div class="doc-step-text"><div class="doc-step-title syne">Anthropicのアカウント作成</div><p class="doc-step-body">console.anthropic.com にアクセスし、アカウントを作成します。メールアドレスとパスワードで登録できます。</p></div></div>
+        <div class="doc-step"><div class="doc-step-n">02</div><div class="doc-step-text"><div class="doc-step-title syne">APIキーの発行</div><p class="doc-step-body">コンソールの「API Keys」セクションから新しいAPIキーを作成します。キーは一度しか表示されないので、安全な場所に保存してください。</p></div></div>
+        <div class="doc-step"><div class="doc-step-n">03</div><div class="doc-step-text"><div class="doc-step-title syne">NEXUSに設定</div><p class="doc-step-body">NEXUSの「設定」→「AI設定」からAPIキーを入力して保存します。これで出品ウィザードのAI生成ボタンが有効になります。</p></div></div>
+      </div>
+      <div class="callout tip"><div class="callout-ico">💡</div><div class="callout-body">APIキーはブラウザのローカルストレージに暗号化して保存されます。第三者に漏洩しないよう定期的にローテーションすることをお勧めします。</div></div>
+      <h3 class="doc-h3">コスト試算</h3>
+      <table class="var-table">
+        <thead><tr><th>出品数/月</th><th>概算コスト</th><th>年間コスト</th></tr></thead>
+        <tbody>
+          <tr><td>30件</td><td style="color:var(--t0)">約 ¥27</td><td style="color:var(--t0)">約 ¥324</td></tr>
+          <tr><td>100件</td><td style="color:var(--t0)">約 ¥90</td><td style="color:var(--t0)">約 ¥1,080</td></tr>
+          <tr><td>300件</td><td style="color:var(--t0)">約 ¥270</td><td style="color:var(--t0)">約 ¥3,240</td></tr>
+          <tr><td>500件</td><td style="color:var(--t0)">約 ¥450</td><td style="color:var(--t0)">約 ¥5,400</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- GUIDE: LISTING -->
+    <div class="doc-section" id="guide-listing">
+      <h2 class="doc-h2"><span class="tag">Feature Guide</span>出品ウィザードの使い方</h2>
+      <div class="doc-body"><p>出品ウィザードは4つのステップで構成されています。各ステップを順に進めてください。</p></div>
+      <div class="doc-steps">
+        <div class="doc-step"><div class="doc-step-n">01</div><div class="doc-step-text"><div class="doc-step-title syne">STEP 1: 基本情報</div><p class="doc-step-body">商品画像（最大12枚）をアップロードし、タイトル・カテゴリ・コンディション・価格を入力します。価格は円またはドルで入力すると自動換算されます。タイトルは80文字以内で、検索キーワードを英語で含めることを推奨します。</p></div></div>
+        <div class="doc-step"><div class="doc-step-n">02</div><div class="doc-step-text"><div class="doc-step-title syne">STEP 2: ディスクリプション</div><p class="doc-step-body">テンプレートを選択し、商品固有の説明文を入力するかAIで生成します。テンプレートの{{CUSTOM_DESC}}部分に商品説明が自動で挿入されます。AIボタンをクリックするとClaude APIが商品タイトルを元に英語説明文を生成します。</p></div></div>
+        <div class="doc-step"><div class="doc-step-n">03</div><div class="doc-step-text"><div class="doc-step-title syne">STEP 3: Item Specifics</div><p class="doc-step-body">カテゴリに応じたItem Specificsが自動でロードされます。「ライバルのSpecificsを取り込む」ボタンでライバルセラーの設定値をコピーできます。必須項目（赤い「必須」バッジ）は必ず入力してください。</p></div></div>
+        <div class="doc-step"><div class="doc-step-n">04</div><div class="doc-step-text"><div class="doc-step-title syne">STEP 4: プレビュー・出品</div><p class="doc-step-body">全情報のサマリーを確認し「eBayに出品する」をクリックします。必須未入力項目がある場合は警告が表示されます。eBay API承認後は実際にeBayへの出品が完了します。</p></div></div>
+      </div>
+    </div>
+
+    <!-- GUIDE: RIVAL -->
+    <div class="doc-section" id="guide-rival">
+      <h2 class="doc-h2"><span class="tag">Feature Guide</span>ライバルリサーチの使い方</h2>
+      <div class="doc-body"><p>ライバルセラーのIDを追加し、成約率・カテゴリ分析・売れた商品リストを確認します。</p></div>
+      <h3 class="doc-h3">セラーの追加方法</h3>
+      <div class="doc-body"><p>「＋ セラーを追加」ボタンからライバルのeBayセラーIDを入力します。タグ（例：フィギュア系、競合A）とメモを設定すると管理しやすくなります。追加後、データが自動で取得されます（eBay API承認後）。</p></div>
+      <h3 class="doc-h3">成約率（CV率）の読み方</h3>
+      <table class="var-table">
+        <thead><tr><th>CV率</th><th>評価</th><th>アクション</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--green)">30%以上</td><td>超優良</td><td>このセラーのカテゴリと価格帯を徹底研究</td></tr>
+          <tr><td style="color:var(--cyan)">20〜30%</td><td>優良</td><td>参考にする価値あり。カテゴリ分析を確認</td></tr>
+          <tr><td style="color:var(--amber)">10〜20%</td><td>普通</td><td>改善の余地あり。参考程度に</td></tr>
+          <tr><td style="color:var(--red)">10%未満</td><td>要改善</td><td>このセラーの戦略は参考にしない</td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip"><div class="callout-ico">💡</div><div class="callout-body">Watch数が40件以上の商品は「高需要シグナル」です。同種の商品を仕入れることを強く検討してください。</div></div>
+    </div>
+
+    <!-- GUIDE: STAFF -->
+    <div class="doc-section" id="guide-staff">
+      <h2 class="doc-h2"><span class="tag">Feature Guide</span>スタッフ管理の使い方</h2>
+      <div class="doc-body"><p>スタッフ管理機能はスタッフ用の操作と管理者用の操作が分かれています。</p></div>
+      <h3 class="doc-h3">スタッフの操作フロー</h3>
+      <div class="doc-steps">
+        <div class="doc-step"><div class="doc-step-n">1</div><div class="doc-step-text"><div class="doc-step-title syne">名前を選択して作業入力</div><p class="doc-step-body">「作業を入力する」ページで自分の名前を選択。加工内容（種別・単価・個数）と会議・その他業務を入力します。</p></div></div>
+        <div class="doc-step"><div class="doc-step-n">2</div><div class="doc-step-text"><div class="doc-step-title syne">タイマーで作業時間を記録</div><p class="doc-step-body">作業開始時に「▶ 開始」をタップ、休憩時に「⏸ 休憩」、終了時に「↺ リセット」で記録。「✓ 時間を反映」で作業時間を取り込みます。</p></div></div>
+        <div class="doc-step"><div class="doc-step-n">3</div><div class="doc-step-text"><div class="doc-step-title syne">提出する</div><p class="doc-step-body">「📨 提出する」ボタンで作業内容を送信。管理者が確認・承認すると給与計算に反映されます。</p></div></div>
+      </div>
+      <h3 class="doc-h3">管理者の操作</h3>
+      <div class="doc-body"><p>管理者パスワードを入力して「📋 履歴・明細書」にアクセスします。月別・スタッフ別に絞り込んで確認し、「🖨 月次明細書」で印刷用の明細書を発行できます。「📊 CSV」でデータをエクスポートして振込処理に活用できます。</p></div>
+    </div>
+
+    <!-- TEMPLATES -->
+    <div class="doc-section" id="templates">
+      <h2 class="doc-h2"><span class="tag">Reference</span>ディスクリプション変数一覧</h2>
+      <div class="doc-body"><p>ディスクリプションテンプレートに使用できる変数の一覧です。テンプレート内に記述すると、出品時に自動で値が挿入されます。</p></div>
+      <table class="var-table">
+        <thead><tr><th>変数</th><th>説明</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td>{{TITLE}}</td><td>商品タイトル</td><td>Beyblade X UX-01 Japan New</td></tr>
+          <tr><td>{{CUSTOM_DESC}}</td><td>商品個別説明（STEP 2で入力）</td><td>Brand new, unopened in original box...</td></tr>
+          <tr><td>{{CONDITION}}</td><td>コンディション</td><td>New / Like New / Used</td></tr>
+          <tr><td>{{CATEGORY}}</td><td>カテゴリ名</td><td>フィギュア</td></tr>
+        </tbody>
+      </table>
+      <h3 class="doc-h3">テンプレートサンプル</h3>
+      <div class="code-block"><code><span class="comment">// スタンダードテンプレート（HTML形式）</span>
+&lt;h2&gt;<span class="key">{{TITLE}}</span>&lt;/h2&gt;
+&lt;h3&gt;📦 Item Details&lt;/h3&gt;
+&lt;p&gt;<span class="key">{{CUSTOM_DESC}}</span>&lt;/p&gt;
+&lt;h3&gt;✅ Condition&lt;/h3&gt;
+&lt;p&gt;<span class="key">{{CONDITION}}</span>&lt;/p&gt;
+&lt;h3&gt;🚀 Shipping&lt;/h3&gt;
+&lt;p&gt;Ships from Japan within 1-2 business days.&lt;/p&gt;</code></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="doc-section" id="faq">
+      <h2 class="doc-h2"><span class="tag">Support</span>よくある質問</h2>
+      <div class="faq-list2">
+        <div class="faq-i"><div class="faq-iq">スタッフが名前を間違えて作業を提出してしまいました<span class="faq-iico">+</span></div><div class="faq-ia">管理者パスワードで「履歴・明細書」にアクセスし、該当の記録を確認・修正できます。記録の削除や修正は管理者のみ可能です。</div></div>
+        <div class="faq-i"><div class="faq-iq">ディスクリプションのプレビューとeBay上の表示が違います<span class="faq-iico">+</span></div><div class="faq-ia">HTMLテンプレートを使用している場合、eBay上ではHTMLがレンダリングされます。プレビューでHTMLタグが見えている場合は正常です。プレーンテキストのテンプレートを使用するとそのまま表示されます。</div></div>
+        <div class="faq-i"><div class="faq-iq">AI生成ボタンを押しても何も起きません<span class="faq-iico">+</span></div><div class="faq-ia">APIキーが設定されていない可能性があります。「設定」→「AI設定」からAnthropicのAPIキーを入力してください。また、商品タイトルが入力されていることを確認してください。</div></div>
+        <div class="faq-i"><div class="faq-iq">モバイルからも使えますか？<span class="faq-iico">+</span></div><div class="faq-ia">はい、NEXUSはスマートフォン・タブレットに対応したレスポンシブデザインです。スタッフの作業入力はスマホから行うことを想定して設計されています。</div></div>
+        <div class="faq-i"><div class="faq-iq">複数人で同時に使えますか？<span class="faq-iico">+</span></div><div class="faq-ia">はい、クラウドベースのシステムなので複数人が同時にアクセスできます。データはリアルタイムで同期されます。管理者機能はパスワードで保護されています。</div></div>
+        <div class="faq-i"><div class="faq-iq">既存のeBay出品データをインポートできますか？<span class="faq-iico">+</span></div><div class="faq-ia">売上データはCSVインポート機能で取り込めます。既存のeBay出品のインポートは現在対応していません。新規出品は出品ウィザードを使用してください。</div></div>
+      </div>
+    </div>
+
+  </div><!-- /docs-content -->
+</div><!-- /docs-layout -->
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="footer-logo">NEXUS</div><div class="footer-tagline">越境EC × スタッフ管理<br>統合プラットフォーム</div></div>
+    <div class="footer-links">
+      <div class="footer-col"><h4>プロダクト</h4><a href="features.html">機能一覧</a><a href="docs.html">使い方</a><a href="pricing.html">料金プラン</a></div>
+      <div class="footer-col"><h4>モジュール</h4><a href="features.html#listing">出品ウィザード</a><a href="features.html#sales">売上分析</a><a href="features.html#rival">ライバルリサーチ</a><a href="features.html#staff">スタッフ管理</a></div>
+      <div class="footer-col"><h4>サポート</h4><a href="contact.html">お問い合わせ</a><a href="#faq">よくある質問</a></div>
+    </div>
+    <div class="footer-copy">© 2025 NEXUS<br>ALL RIGHTS RESERVED</div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-txt">NEXUS PLATFORM — BUILT FOR JAPANESE EBAY SELLERS</div>
+    <a href="https://wmspackingsystem.netlify.app/" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--amber);text-decoration:none;letter-spacing:1px;">LIVE DEMO →</a>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.faq-iq').forEach(q=>{q.addEventListener('click',()=>{q.parentElement.classList.toggle('open');});});
+// Sidebar active
+const sections=document.querySelectorAll('.doc-section');
+const sbLinks=document.querySelectorAll('.sb-link');
+const ioSb=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){sbLinks.forEach(l=>l.classList.remove('active'));const link=document.querySelector(`.sb-link[href="#${e.target.id}"]`);if(link)link.classList.add('active');}});
+},{threshold:.4});
+sections.forEach(s=>ioSb.observe(s));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});});
+</script>
+</body>
+</html>

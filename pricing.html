@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>料金プラン — NEXUS</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+.page-hero{padding:130px 52px 80px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 30%,transparent 80%);}
+.ph-orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+.ph-orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(255,193,7,.1) 0%,transparent 70%);top:-150px;right:-100px;}
+.ph-orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(0,229,255,.06) 0%,transparent 70%);bottom:-80px;left:-60px;}
+.ph-inner{position:relative;z-index:1;max-width:1240px;margin:0 auto;text-align:center;}
+.ph-bread{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--t2);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.ph-bread a{color:var(--t2);text-decoration:none;transition:color .2s;}.ph-bread a:hover{color:var(--amber);}
+.ph-bread span{color:var(--t3);}
+.ph-h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(36px,5vw,60px);line-height:1.0;letter-spacing:-2px;margin-bottom:16px;}
+.ph-h1 em{font-style:normal;background:linear-gradient(135deg,var(--amber),var(--amber2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-sub{font-size:15px;color:var(--t1);font-weight:300;line-height:1.8;max-width:480px;margin:0 auto;}
+/* PRICING GRID */
+.pricing-sec{padding:80px 52px 100px;}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto;}
+.plan{background:var(--v2);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:all .3s;}
+.plan:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.plan.feat{border-color:rgba(255,193,7,.35);box-shadow:0 0 60px rgba(255,193,7,.08);}
+.plan-top{padding:32px 32px 26px;border-bottom:1px solid var(--line);position:relative;}
+.plan.feat .plan-top::after{content:'おすすめ';position:absolute;top:0;right:0;background:var(--amber);color:var(--v0);font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1px;padding:5px 14px;border-bottom-left-radius:7px;}
+.plan-tier{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--t2);text-transform:uppercase;margin-bottom:12px;}
+.plan-name{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--t0);margin-bottom:6px;}
+.plan-desc{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:18px;}
+.plan-price{display:flex;align-items:baseline;gap:3px;}
+.plan-cur{font-size:14px;color:var(--t2);margin-bottom:3px;}
+.plan-amt{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;color:var(--t0);line-height:1;letter-spacing:-2px;}
+.plan-per{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t2);}
+.plan-body{padding:26px 32px 32px;}
+.plan-section{margin-bottom:18px;}
+.plan-sec-hd{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--amber);text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+.plan-items{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.plan-items li{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--t1);line-height:1.5;}
+.pi-y{color:var(--green);font-size:11px;flex-shrink:0;margin-top:1px;}
+.pi-n{color:var(--t3);flex-shrink:0;margin-top:1px;}
+.plan-btn{width:100%;padding:12px;border-radius:6px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;transition:all .2s;margin-top:10px;}
+.plan-btn-o{background:transparent;border:1px solid var(--v5);color:var(--t1);}
+.plan-btn-o:hover{border-color:var(--t2);color:var(--t0);}
+.plan-btn-f{background:linear-gradient(135deg,var(--amber),var(--amber2));border:none;color:var(--v0);font-weight:600;}
+.plan-btn-f:hover{box-shadow:0 0 30px rgba(255,193,7,.3);}
+/* COMPARISON TABLE */
+.compare-sec{padding:80px 52px;border-top:1px solid var(--line);background:var(--v1);}
+.compare-inner{max-width:1100px;margin:0 auto;}
+.comp-table{width:100%;border-collapse:collapse;margin-top:40px;}
+.comp-table th{padding:14px 20px;text-align:left;border-bottom:2px solid var(--line2);font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--t2);text-transform:uppercase;}
+.comp-table th.center{text-align:center;}
+.comp-table th.feat{color:var(--amber);}
+.comp-table td{padding:12px 20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--t1);}
+.comp-table td.center{text-align:center;}
+.comp-table tr:hover td{background:rgba(255,255,255,.01);}
+.comp-table tr.group-header td{background:var(--v2);font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--amber);text-transform:uppercase;padding:8px 20px;}
+.ck-y{color:var(--green);font-size:14px;}
+.ck-n{color:var(--t3);font-size:14px;}
+.ck-txt{font-family:'IBM Plex Mono',monospace;font-size:10px;}
+.ck-txt.a{color:var(--amber);}
+/* FAQ */
+.faq-sec{padding:80px 52px;border-top:1px solid var(--line);}
+.faq-inner{max-width:800px;margin:0 auto;}
+.faq-list{display:flex;flex-direction:column;gap:0;margin-top:40px;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{padding:20px 24px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .2s;font-size:14px;font-weight:500;color:var(--t0);}
+.faq-q:hover{background:var(--v2);}
+.faq-q-ico{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--amber);transition:transform .3s;flex-shrink:0;margin-left:16px;}
+.faq-a{display:none;padding:0 24px 20px;font-size:13px;line-height:1.9;color:var(--t1);font-weight:300;}
+.faq-item.open .faq-q{background:var(--v2);}
+.faq-item.open .faq-q-ico{transform:rotate(45deg);}
+.faq-item.open .faq-a{display:block;}
+/* ENTERPRISE */
+.enterprise-sec{padding:80px 52px;border-top:1px solid var(--line);background:var(--v1);}
+.enterprise-card{max-width:900px;margin:0 auto;background:linear-gradient(135deg,var(--v3),var(--v2));border:1px solid var(--line2);border-radius:12px;padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.ent-title{font-family:'Syne',sans-serif;font-weight:800;font-size:32px;letter-spacing:-1px;margin-bottom:12px;}
+.ent-title em{font-style:normal;color:var(--amber);}
+.ent-body{font-size:14px;color:var(--t1);line-height:1.9;font-weight:300;margin-bottom:28px;}
+.ent-features{display:flex;flex-direction:column;gap:10px;}
+.ent-feat{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--t1);}
+.ent-feat::before{content:'✓';font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--green);}
+@media(max-width:900px){
+  .pricing-sec,.compare-sec,.faq-sec,.enterprise-sec{padding:60px 20px;}
+  .price-grid{grid-template-columns:1fr;}
+  .comp-table{font-size:11px;}
+  .comp-table th,.comp-table td{padding:10px 12px;}
+  .enterprise-card{grid-template-columns:1fr;gap:32px;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nlogo"><div class="nlogo-dot"></div>NEXUS</a>
+  <ul class="nlinks">
+    <li><a href="index.html">トップ</a></li>
+    <li><a href="features.html">機能</a></li>
+    <li><a href="docs.html">使い方</a></li>
+    <li><a href="pricing.html" class="active">料金</a></li>
+    <li><a href="contact.html">お問い合わせ</a></li>
+  </ul>
+  <a href="https://wmspackingsystem.netlify.app/" target="_blank" class="ncta">今すぐ試す →</a>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-orb ph-orb1"></div><div class="ph-orb ph-orb2"></div>
+  <div class="ph-inner">
+    <div class="ph-bread"><a href="index.html">トップ</a><span>/</span>料金プラン</div>
+    <h1 class="ph-h1 syne">シンプルな<em>料金体系</em></h1>
+    <p class="ph-sub">無料プランから始めて、ビジネスの成長に合わせてアップグレード。すべてのプランでコア機能を利用できます。</p>
+  </div>
+</div>
+
+<!-- PRICING GRID -->
+<section class="pricing-sec">
+  <div class="price-grid reveal">
+    <!-- FREE -->
+    <div class="plan">
+      <div class="plan-top">
+        <div class="plan-tier">Starter</div>
+        <div class="plan-name syne">スターター</div>
+        <p class="plan-desc">個人セラーが最初に試すのに最適なプラン。主要機能を無料で体験。</p>
+        <div class="plan-price"><span class="plan-cur">¥</span><span class="plan-amt syne">0</span><span class="plan-per">/月</span></div>
+      </div>
+      <div class="plan-body">
+        <div class="plan-section">
+          <div class="plan-sec-hd">出品・販売</div>
+          <ul class="plan-items">
+            <li><span class="pi-y">✓</span>出品ウィザード（月10件まで）</li>
+            <li><span class="pi-y">✓</span>ディスクリプションテンプレート（3つまで）</li>
+            <li><span class="pi-y">✓</span>Item Specificsテンプレート</li>
+            <li><span class="pi-n">–</span><span style="color:var(--t3)">AI自動生成（別途APIキー必要）</span></li>
+          </ul>
+        </div>
+        <div class="plan-section">
+          <div class="plan-sec-hd">分析・リサーチ</div>
+          <ul class="plan-items">
+            <li><span class="pi-y">✓</span>売上ダッシュボード</li>
+            <li><span class="pi-y">✓</span>基本的な収支分析</li>
+            <li><span class="pi-n">–</span><span style="color:var(--t3)">ライバルリサーチ</span></li>
+          </ul>
+        </div>
+        <div class="plan-section">
+          <div class="plan-sec-hd">スタッフ管理</div>
+          <ul class="plan-items">
+            <li><span class="pi-y">✓</span>スタッフ登録（3名まで）</li>
+            <li><span class="pi-y">✓</span>作業入力・シフト管理</li>
+            <li><span class="pi-y">✓</span>クラウド同期</li>
+          </ul>
+        </div>
+        <button class="plan-btn plan-btn-o" onclick="window.open('https://wmspackingsystem.netlify.app/','_blank')">無料で始める</button>
+      </div>
+    </div>
+    <!-- PRO -->
+    <div class="plan feat">
+      <div class="plan-top">
+        <div class="plan-tier">Pro</div>
+        <div class="plan-name syne">プロ</div>
+        <p class="plan-desc">本格的にeBay販売を伸ばしたいセラー向け。全機能使い放題。</p>
+        <div class="plan-price"><span class="plan-cur">¥</span><span class="plan-amt syne">9,800</span><span class="plan-per">/月</span></div>
+      </div>
+      <div class="plan-body">
+        <div class="plan-section">
+          <div class="plan-sec-hd">出品・販売</div>
+          <ul class="plan-items">
+            <li><span class="pi-y">✓</span>出品ウィザード（無制限）</li>
+            <li><span class="pi-y">✓</span>ディスクリプションテンプレート（無制限）</li>
+            <li><span class="pi-y">✓</span>AI自動生成（APIキー持込、約0.9円/件）</li>
+            <li><span class="pi-y">✓</span>ライバルのItem Specifics取り込み</li>
+          </ul>
+        </div>
+        <div class="plan-section">
+          <div class="plan-sec-hd">分析・リサーチ</div>
+          <ul class="plan-items">
+            <li><span class="pi-y">✓</span>全ての収支・KPI分析</li>
+            <li><span class="pi-y">✓</span>ライバルリサーチ（無制限）</li>
+            <li><span class="pi-y">✓</span>CV率分析・Watch数アラート</li>
+            <li><span class="pi-y">✓</span>メッセージセンター（翻訳・テンプレ）</li>
+          </ul>
+        </div>
+        <div class="plan-section">
+          <div class="plan-sec-hd">スタッフ管理</div>
+          <ul class="plan-items">
+            <li><span class="pi-y">✓</span>スタッフ登録（無制限）</li>
+            <li><span class="pi-y">✓</span>給与明細書の発行・印刷</li>
+            <li><span class="pi-y">✓</span>CSVエクスポート</li>
+          </ul>
+        </div>
+        <button class="plan-btn plan-btn-f">今すぐ申し込む</button>
+      </div>
+    </div>
+    <!-- ENTERPRISE -->
+    <div class="plan">
+      <div class="plan-top">
+        <div class="plan-tier">Enterprise</div>
+        <div class="plan-name syne">エンタープライズ</div>
+        <p class="plan-desc">複数アカウント・大規模運営・カスタマイズが必要な法人向け。</p>
+        <div class="plan-price"><span class="plan-amt syne" style="font-size:22px;letter-spacing:-1px">お問い合わせ</span></div>
+      </div>
+      <div class="plan-body">
+        <div class="plan-section">
+          <div class="plan-sec-hd">Proプランすべて ＋</div>
+          <ul class="plan-items">
+            <li><span class="pi-y">✓</span>複数eBayアカウント管理</li>
+            <li><span class="pi-y">✓</span>eBay API 本番接続（実際に出品・注文取得）</li>
+            <li><span class="pi-y">✓</span>Supabaseカスタム設定・データ移行支援</li>
+            <li><span class="pi-y">✓</span>DeepL API統合（本番翻訳）</li>
+          </ul>
+        </div>
+        <div class="plan-section">
+          <div class="plan-sec-hd">サポート・カスタマイズ</div>
+          <ul class="plan-items">
+            <li><span class="pi-y">✓</span>専任サポート担当</li>
+            <li><span class="pi-y">✓</span>機能カスタマイズ対応</li>
+            <li><span class="pi-y">✓</span>オンボーディングサポート</li>
+            <li><span class="pi-y">✓</span>SLA保証</li>
+          </ul>
+        </div>
+        <button class="plan-btn plan-btn-o" onclick="location.href='contact.html'">お問い合わせ</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="compare-sec" id="compare">
+  <div class="compare-inner">
+    <div class="reveal"><div class="sec-tag">Compare</div><h2 class="sec-h2">プラン詳細比較</h2></div>
+    <table class="comp-table reveal" style="transition-delay:.1s">
+      <thead>
+        <tr>
+          <th style="width:40%">機能</th>
+          <th class="center">スターター<br><span style="font-size:11px;color:var(--t0)">無料</span></th>
+          <th class="center feat">プロ<br><span style="font-size:11px;color:var(--t0)">¥9,800/月</span></th>
+          <th class="center">エンタープライズ<br><span style="font-size:11px;color:var(--t0)">要相談</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group-header"><td colspan="4">出品・販売</td></tr>
+        <tr><td>出品ウィザード</td><td class="center"><span class="ck-txt a">月10件</span></td><td class="center"><span class="ck-txt a">無制限</span></td><td class="center"><span class="ck-txt a">無制限</span></td></tr>
+        <tr><td>ディスクリプションテンプレート</td><td class="center"><span class="ck-txt a">3つまで</span></td><td class="center"><span class="ck-txt a">無制限</span></td><td class="center"><span class="ck-txt a">無制限</span></td></tr>
+        <tr><td>AI説明文自動生成</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>ライバルSpecifics取り込み</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>eBay API本番接続</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr class="group-header"><td colspan="4">分析・リサーチ</td></tr>
+        <tr><td>売上ダッシュボード</td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>月次損益レポート</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>ライバルリサーチ</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>CV率分析・Watch数アラート</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr class="group-header"><td colspan="4">顧客対応</td></tr>
+        <tr><td>メッセージセンター</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>AI翻訳（機械翻訳）</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>DeepL本番翻訳</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr class="group-header"><td colspan="4">スタッフ管理</td></tr>
+        <tr><td>スタッフ登録数</td><td class="center"><span class="ck-txt a">3名まで</span></td><td class="center"><span class="ck-txt a">無制限</span></td><td class="center"><span class="ck-txt a">無制限</span></td></tr>
+        <tr><td>給与明細書の発行</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>CSVエクスポート</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr class="group-header"><td colspan="4">サポート・インフラ</td></tr>
+        <tr><td>クラウド同期</td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>複数アカウント管理</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>専任サポート</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+        <tr><td>カスタマイズ対応</td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-n">–</span></td><td class="center"><span class="ck-y">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec" id="faq">
+  <div class="faq-inner">
+    <div class="reveal"><div class="sec-tag">FAQ</div><h2 class="sec-h2">よくある質問</h2></div>
+    <div class="faq-list reveal" style="transition-delay:.1s">
+      <div class="faq-item">
+        <div class="faq-q">無料プランはいつまでも無料で使えますか？<span class="faq-q-ico">+</span></div>
+        <div class="faq-a">はい、スタータープランは期間制限なく無料でご利用いただけます。月10件の出品ウィザード、3名のスタッフ管理、売上ダッシュボードをずっと無料でお使いいただけます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">AI自動生成にはどのくらいのコストがかかりますか？<span class="faq-q-ico">+</span></div>
+        <div class="faq-a">Claude APIを使用した英語ディスクリプション生成は1件あたり約0.9円です。月100件でも約90円、月500件でも約450円と非常に低コストです。APIキーはAnthropicから取得していただき、NEXUSに設定するだけで使用できます。NEXUSの月額料金にAI生成コストは含まれていないため、実際の使用量に応じてお支払いいただきます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">eBay APIとの接続はどのプランで使えますか？<span class="faq-q-ico">+</span></div>
+        <div class="faq-a">eBay API本番接続はエンタープライズプランでのみ提供しています。現在スタータープラン・プロプランでは実際のeBayへの出品は模擬（モック）となります。eBay APIの承認取得後、エンタープライズプランへアップグレードすることで本番接続が可能になります。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">プランはいつでも変更できますか？<span class="faq-q-ico">+</span></div>
+        <div class="faq-a">はい、プランはいつでもアップグレード・ダウングレードが可能です。アップグレードは即時反映され、ダウングレードは次の請求サイクルから適用されます。データは全て保持されます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">スタッフが使う機能は管理者のアカウントで料金がかかりますか？<span class="faq-q-ico">+</span></div>
+        <div class="faq-a">はい、NEXUSの料金は事業者（管理者）単位での課金です。スタッフが作業入力やシフト希望を使う場合も、管理者のプランに含まれます。スタッフ個人がアカウントを作成する必要はありません。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">解約した場合、データはどうなりますか？<span class="faq-q-ico">+</span></div>
+        <div class="faq-a">解約後90日間はデータを保持します。その間にCSVエクスポートでデータをダウンロードいただけます。90日経過後にデータを完全に削除します。エンタープライズプランでは解約前にデータ移行サポートを提供します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTERPRISE CTA -->
+<section class="enterprise-sec">
+  <div class="reveal">
+    <div class="enterprise-card">
+      <div>
+        <div class="sec-tag" style="margin-bottom:16px">Enterprise</div>
+        <h2 class="ent-title syne">大規模運営・<em>法人様向け</em></h2>
+        <p class="ent-body">複数のeBayアカウント管理、eBay API本番接続、カスタマイズ対応。貴社の規模と要件に合わせた最適なプランをご提案します。</p>
+        <a href="contact.html" class="btn-a">お問い合わせ →</a>
+      </div>
+      <div class="ent-features">
+        <div class="ent-feat">複数eBayアカウントの一元管理</div>
+        <div class="ent-feat">eBay API本番接続（実際に出品・注文取得）</div>
+        <div class="ent-feat">DeepL APIによる本番翻訳</div>
+        <div class="ent-feat">Supabaseカスタム設定・データ移行</div>
+        <div class="ent-feat">機能カスタマイズ・専任サポート</div>
+        <div class="ent-feat">オンボーディングサポート付き</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><div class="footer-logo">NEXUS</div><div class="footer-tagline">越境EC × スタッフ管理<br>統合プラットフォーム</div></div>
+    <div class="footer-links">
+      <div class="footer-col"><h4>プロダクト</h4><a href="features.html">機能一覧</a><a href="docs.html">使い方</a><a href="pricing.html">料金プラン</a></div>
+      <div class="footer-col"><h4>モジュール</h4><a href="features.html#listing">出品ウィザード</a><a href="features.html#sales">売上分析</a><a href="features.html#rival">ライバルリサーチ</a><a href="features.html#staff">スタッフ管理</a></div>
+      <div class="footer-col"><h4>サポート</h4><a href="contact.html">お問い合わせ</a><a href="docs.html">ドキュメント</a><a href="#faq">よくある質問</a></div>
+    </div>
+    <div class="footer-copy">© 2025 NEXUS<br>ALL RIGHTS RESERVED</div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-txt">NEXUS PLATFORM — BUILT FOR JAPANESE EBAY SELLERS</div>
+    <a href="https://wmspackingsystem.netlify.app/" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--amber);text-decoration:none;letter-spacing:1px;">LIVE DEMO →</a>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')});},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{const item=q.parentElement;item.classList.toggle('open');});});
+</script>
+</body>
+</html>
